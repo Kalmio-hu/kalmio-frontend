@@ -2,6 +2,16 @@ import { describe, it, expect } from 'vitest'
 import { mapAuthError } from './authErrors'
 
 describe('mapAuthError', () => {
+  it('maps wrong password sign-in to invalidCredentials', () => {
+    expect(mapAuthError({ status: 400, code: 'invalid_credentials', message: 'Invalid login credentials' } as never)).toBe('auth.errors.invalidCredentials')
+    expect(mapAuthError({ status: 400, message: 'Invalid login credentials' })).toBe('auth.errors.invalidCredentials')
+  })
+
+  it('maps weak and unchanged passwords', () => {
+    expect(mapAuthError({ status: 422, code: 'weak_password', message: 'Password should be at least 6 characters.' } as never)).toBe('auth.errors.weakPassword')
+    expect(mapAuthError({ status: 422, code: 'same_password', message: 'New password should be different from the old password.' } as never)).toBe('auth.errors.samePassword')
+  })
+
   it('maps HTTP 429 to rateLimited', () => {
     expect(mapAuthError({ status: 429, message: 'too many requests' })).toBe('auth.errors.rateLimited')
   })

@@ -1129,6 +1129,16 @@
         "REFUNDED": "Refunded"
       },
       "invoice": "Invoice"
+    },
+    "password": {
+      "title": "Password",
+      "hint": "If you would rather sign in with a password than a link. Optional.",
+      "label": "New password",
+      "placeholder": "New password (at least {{count}} characters)",
+      "save": "Save",
+      "tooShort": "Use at least {{count}} characters.",
+      "saved": "Password saved. You can now sign in with it too.",
+      "needsEmailSession": "To set a password, sign in with an email link, Google or Apple, then try again."
     }
   },
   "impersonation": {
@@ -1463,8 +1473,17 @@
       "network": "Could not connect. Check your internet connection.",
       "generic": "The sign-in request failed. Please try again.",
       "otpInvalid": "Incorrect or expired code. Please try again or request a new one.",
-      "sessionExpired": "Your session has expired — please sign in again."
-    }
+      "sessionExpired": "Your session has expired — please sign in again.",
+      "invalidCredentials": "Wrong email or password.",
+      "weakPassword": "This password is too weak. Choose a longer one.",
+      "samePassword": "The new password must differ from the old one."
+    },
+    "usePasswordInstead": "Sign in with a password",
+    "passwordLabel": "Password",
+    "signInWithPassword": "Sign in",
+    "setPasswordByEmail": "No password yet, or forgot it? We will email you a link to set one.",
+    "setPasswordSentHint": "We sent a link to {{email}}. Open it and set your new password in Settings.",
+    "backToSignIn": "Back to sign-in"
   },
   "feedback": {
     "panelTitle": "Feedback",

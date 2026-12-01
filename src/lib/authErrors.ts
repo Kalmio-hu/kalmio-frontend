@@ -32,6 +32,15 @@ export function mapAuthError(error: AuthLike | Error | unknown): string {
 
   if (status === 429) return 'auth.errors.rateLimited'
 
+  const code = ((error as { code?: string })?.code ?? '').toLowerCase()
+  if (code === 'invalid_credentials' || message.includes('invalid login credentials')) {
+    return 'auth.errors.invalidCredentials'
+  }
+  if (code === 'same_password' || message.includes('different from the old password')) {
+    return 'auth.errors.samePassword'
+  }
+  if (code === 'weak_password' || message.includes('password should')) return 'auth.errors.weakPassword'
+
   if (status === 400) {
     if (message.includes('signup') || message.includes('sign up') || message.includes('signups')) {
       return 'auth.errors.signupsDisabled'

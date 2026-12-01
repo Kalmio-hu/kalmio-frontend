@@ -39,6 +39,7 @@ import { notificationService, NOTIFICATION_PREFS_QUERY_KEY } from '@/services/no
 import { DiofaNameField } from '@/components/settings/DiofaNameField'
 import { RetailProvidersSection } from '@/components/settings/RetailProvidersSection'
 import { SubscriptionSection } from '@/components/settings/SubscriptionSection'
+import { PasswordSection } from '@/components/settings/PasswordSection'
 import { listPasskeys, registerPasskey, deletePasskey, type PasskeyInfo } from '@/services/passkey'
 import { apiKeysService, type ApiKey, type ApiKeyCreated } from '@/services/apiKeys'
 import { useAuthStore } from '@/store/auth'
@@ -611,6 +612,8 @@ export function Settings() {
             </div>
 
             {passkeyError && <p className="text-xs text-red-500">{passkeyError}</p>}
+
+            <PasswordSection />
           </CardContent>
         </Card>
       </div>

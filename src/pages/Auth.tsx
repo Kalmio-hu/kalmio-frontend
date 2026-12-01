@@ -4,7 +4,7 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { useTranslation } from 'react-i18next'
-import { Loader2, Fingerprint, Mail, CheckCircle2, ArrowLeft, ChevronDown } from 'lucide-react'
+import { Loader2, Fingerprint, Mail, CheckCircle2, ArrowLeft, ChevronDown, KeyRound } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { supabase } from '@/lib/supabase'
 import { buildSessionFromAccessToken, persistPasskeyToken } from '@/lib/passkeySession'
@@ -33,7 +33,10 @@ const emailSchema = z.object({
 })
 type EmailForm = z.infer<typeof emailSchema>
 
-type Step = { mode: 'home' } | { mode: 'sent'; email: string }
+type Step = { mode: 'home' } | { mode: 'sent'; email: string } | { mode: 'resetSent'; email: string }
+
+/** Where the set-password link lands: the password card in Settings. */
+export const SET_PASSWORD_PATH = '/app/settings?password=1'
 
 const RESEND_DELAY_S = 30
 
@@ -80,6 +83,11 @@ export function Auth() {
   const [appleLoading, setAppleLoading] = useState(false)
   const [emailLoading, setEmailLoading] = useState(false)
   const [showEmailFallback, setShowEmailFallback] = useState(false)
+  // Password sign-in: supported for everyone (simplest for some users, and for reviewers
+  // whose mail filters eat one-time links), never promoted — it stays behind a quiet link.
+  const [showPassword, setShowPassword] = useState(false)
+  const [password, setPassword] = useState('')
+  const [passwordLoading, setPasswordLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
   // OTP state
@@ -262,6 +270,32 @@ export function Auth() {
     setOtpCode('')
     setResendCountdown(RESEND_DELAY_S)
     setStep({ mode: 'sent', email })
+  }
+
+  // ── Password ──────────────────────────────────────────────────────────────
+
+  const signInWithPassword = async ({ email }: EmailForm) => {
+    if (!password) return
+    setPasswordLoading(true)
+    setError(null)
+    const { error } = await supabase.auth.signInWithPassword({ email, password })
+    setPasswordLoading(false)
+    if (error) { setError(t(mapAuthError(error))); return }
+    capture('signin_completed', { method: 'password' })
+    goToReturn(navigate, nextPath)
+  }
+
+  // Sets a first password or replaces a forgotten one: the recovery mail signs the user in
+  // through /auth/callback, which then opens the password card in Settings.
+  const sendSetPasswordLink = async ({ email }: EmailForm) => {
+    setEmailLoading(true)
+    setError(null)
+    try { localStorage.setItem('kalmio_post_auth_next', SET_PASSWORD_PATH) } catch { /* ignore */ }
+    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: authCallbackUrl })
+    setEmailLoading(false)
+    if (error) { setError(t(mapAuthError(error))); return }
+    capture('password_reset_requested')
+    setStep({ mode: 'resetSent', email })
   }
 
   // ── OTP verify ────────────────────────────────────────────────────────────
@@ -456,7 +490,7 @@ export function Auth() {
                         <div className="flex-1 h-px bg-gray-200" />
                       </div>
 
-                      <form onSubmit={form.handleSubmit(sendMagicLink)} className="space-y-3">
+                      <form onSubmit={form.handleSubmit(showPassword ? signInWithPassword : sendMagicLink)} className="space-y-3">
                         <div className="space-y-1.5">
                           <Label htmlFor="auth-email" className="text-sm font-medium">
                             {t('auth.emailLabel')}
@@ -498,7 +532,8 @@ export function Auth() {
 
                           {/* Magic link */}
                           <Button
-                            type="submit"
+                            type="button"
+                            onClick={form.handleSubmit(sendMagicLink)}
                             disabled={emailLoading || passkeyLoading || googleLoading || appleLoading}
                             className="flex-1 h-11 rounded-xl bg-energy-orange hover:bg-energy-orange/90 text-white gap-2 text-sm font-medium"
                           >
@@ -508,6 +543,50 @@ export function Auth() {
                             {t('auth.continueWithEmail')}
                           </Button>
                         </div>
+
+                        {!showPassword ? (
+                          <button
+                            type="button"
+                            onClick={() => { setShowPassword(true); setError(null) }}
+                            className="w-full flex items-center justify-center gap-1.5 text-xs text-gray-400 hover:text-gray-600 transition-colors py-1"
+                          >
+                            <KeyRound size={13} />
+                            {t('auth.usePasswordInstead')}
+                          </button>
+                        ) : (
+                          <div className="space-y-2 pt-1">
+                            <Label htmlFor="auth-password" className="text-sm font-medium">
+                              {t('auth.passwordLabel')}
+                            </Label>
+                            <div className="flex gap-2">
+                              <Input
+                                id="auth-password"
+                                type="password"
+                                autoComplete="current-password"
+                                autoFocus
+                                value={password}
+                                onChange={(e) => { setPassword(e.target.value); setError(null) }}
+                                className="h-11 rounded-xl flex-1"
+                              />
+                              <Button
+                                type="button"
+                                disabled={!password || passwordLoading || passkeyLoading || googleLoading || appleLoading || emailLoading}
+                                onClick={form.handleSubmit(signInWithPassword)}
+                                className="h-11 rounded-xl bg-midnight-black hover:bg-midnight-black/90 text-white px-4 text-sm font-medium whitespace-nowrap"
+                              >
+                                {passwordLoading ? <Loader2 size={15} className="animate-spin" /> : t('auth.signInWithPassword')}
+                              </Button>
+                            </div>
+                            <button
+                              type="button"
+                              disabled={passkeyLoading || googleLoading || appleLoading || emailLoading}
+                              onClick={form.handleSubmit(sendSetPasswordLink)}
+                              className="w-full text-xs text-gray-500 hover:text-gray-700 underline underline-offset-2 transition-colors py-1 disabled:opacity-50"
+                            >
+                              {t('auth.setPasswordByEmail')}
+                            </button>
+                          </div>
+                        )}
                       </form>
                     </motion.div>
                   )}
@@ -607,6 +686,34 @@ export function Auth() {
                     {t('auth.tryDifferentEmail')}
                   </Button>
                 </div>
+              </motion.div>
+            )}
+
+            {/* ── Set-password link sent ── */}
+            {step.mode === 'resetSent' && (
+              <motion.div
+                key="reset-sent"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.18 }}
+                className="space-y-5 py-6 text-center"
+              >
+                <CheckCircle2 className="mx-auto text-vital-green" size={52} />
+                <h2 className="font-headline text-xl font-bold text-midnight-black">
+                  {t('auth.checkEmail')}
+                </h2>
+                <p className="text-sm text-gray-500 max-w-xs mx-auto">
+                  {t('auth.setPasswordSentHint', { email: step.email })}
+                </p>
+                <Button
+                  variant="ghost"
+                  onClick={() => { setStep({ mode: 'home' }); setError(null) }}
+                  className="text-sm text-gray-500 gap-2"
+                >
+                  <ArrowLeft size={14} />
+                  {t('auth.backToSignIn')}
+                </Button>
               </motion.div>
             )}
 

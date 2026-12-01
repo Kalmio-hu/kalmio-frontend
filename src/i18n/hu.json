@@ -1129,6 +1129,16 @@
         "REFUNDED": "Visszatérítve"
       },
       "invoice": "Számla"
+    },
+    "password": {
+      "title": "Jelszó",
+      "hint": "Ha a belépési link helyett jelszóval lépnél be. Nem kötelező.",
+      "label": "Új jelszó",
+      "placeholder": "Új jelszó (legalább {{count}} karakter)",
+      "save": "Mentés",
+      "tooShort": "Legalább {{count}} karakter legyen.",
+      "saved": "A jelszavadat elmentettük. Mostantól jelszóval is beléphetsz.",
+      "needsEmailSession": "A jelszó beállításához lépj be e-mailes linkkel, Google- vagy Apple-fiókkal, majd próbáld újra."
     }
   },
   "impersonation": {
@@ -1463,8 +1473,17 @@
       "network": "Nem sikerült kapcsolódni. Ellenőrizd az internetkapcsolatod.",
       "generic": "A bejelentkezési kérés nem sikerült. Próbáld újra.",
       "otpInvalid": "Helytelen vagy lejárt kód. Próbáld újra, vagy kérj újat.",
-      "sessionExpired": "A munkamenet lejárt — jelentkezz be újra."
-    }
+      "sessionExpired": "A munkamenet lejárt — jelentkezz be újra.",
+      "invalidCredentials": "Hibás e-mail cím vagy jelszó.",
+      "weakPassword": "Ez a jelszó túl gyenge. Válassz hosszabbat.",
+      "samePassword": "Az új jelszó nem egyezhet a régivel."
+    },
+    "usePasswordInstead": "Belépés jelszóval",
+    "passwordLabel": "Jelszó",
+    "signInWithPassword": "Belépés",
+    "setPasswordByEmail": "Nincs még jelszavad, vagy elfelejtetted? Küldünk egy linket a beállításához.",
+    "setPasswordSentHint": "Küldtünk egy linket a(z) {{email}} címre. Kattints rá, és a Beállításokban megadhatod az új jelszavad.",
+    "backToSignIn": "Vissza a belépéshez"
   },
   "shoppingList": {
     "title": "Bevásárlólista",
