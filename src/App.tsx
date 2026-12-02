@@ -1,7 +1,7 @@
 import React, { useEffect, Suspense } from 'react'
 import posthog from 'posthog-js'
 import { isMoveHost, mainOrigin } from '@/lib/hosts'
-import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { AppShell } from '@/components/layout/AppShell'
 import { ProtectedRoute } from '@/components/ProtectedRoute'
@@ -174,129 +174,128 @@ export default function App() {
     <>
       <Toaster />
       <OfflineBanner />
-      <BrowserRouter>
-        <PageViewTracker />
-        <MoveHostRedirect />
-        <CookieConsent />
-        <AuthProvider>
-          <BarionIdentity />
-          {!OFF_MOVE_LANDING && <Routes>
-            {/* move.kalmio.hu holds only the Move landing; www keeps it at /move */}
-            <Route path="/" element={isMoveHost() ? <MoveLandingRoute /> : <LandingPage />} />
-            <Route path="/auth" element={<Auth />} />
-            <Route path="/auth/callback" element={<AuthCallback />} />
-            <Route path="/privacy" element={<Privacy />} />
-            <Route path="/terms" element={<Terms />} />
-            {/* Kalmio Move public landing — leads straight into /app/move/start (D8 rule 9) */}
-            <Route path="/move" element={<MoveLandingRoute />} />
-            {/* Guest Founding Member order — PUBLIC, bank transfer only. The confirmed
-                order is claimed after the buyer registers. */}
-            <Route path="/founding-member" element={<GuestFoundingMember />} />
-            {/* Legacy guest Barion return page — kept for sessions started before the
-                switch to bank transfer and for links in sent emails. */}
-            <Route path="/founding-member/success" element={<GuestFoundingMemberSuccess />} />
-            <Route element={<ProtectedRoute />}>
-              {/* Claim a settled guest payment. OUTSIDE OnboardingGate so a brand-new
-                  user is granted membership before being routed into onboarding. */}
-              <Route path="/founding-member/claim" element={<GuestFoundingMemberClaim />} />
-              {/* Full-screen onboarding flow — no AppShell sidebar/nav chrome.
-                  These routes are intentionally OUTSIDE OnboardingGate so that
-                  new users can reach them before completing the flow. */}
-              <Route path="/app/onboarding" element={<OnboardingShell />} />
-              {/* Conversational onboarding alternative — E11.7, premium-only */}
-              <Route path="/app/onboarding/conversational" element={<ConversationalOnboarding />} />
-              {/* Kalmio Move start flow and full-screen player — OUTSIDE OnboardingGate's
-                  nutrition logic and outside both shells (movement-build-contract.md §2). */}
-              <Route path="/app/move/start" element={<MoveStartRoute />} />
-              <Route path="/app/move/session/:sessionId" element={<MovePlayerRoute />} />
-              {/* OnboardingGate — redirects first-time users to /app/onboarding.
-                  Passes through for users who have completed or skipped onboarding.
-                  See src/components/OnboardingGate.tsx — KALMIO-45. */}
-              <Route element={<OnboardingGate />}>
-                {/* Cook mode is rendered OUTSIDE AppShell so it can claim every
-                    pixel for the phone-propped-in-the-kitchen experience. */}
-                <Route path="/app/recipes/:id/cook" element={<CookMode />} />
-                <Route path="/app/retail/connect/callback" element={<RetailConnectCallback />} />
-                {/* Kalmio Move space — its own shell with four destinations (D8 rule 2).
-                    The gate always lets /app/move/* through. */}
-                <Route path="/app/move/*" element={<MoveRoutes />} />
-                <Route path="/app" element={<AppShell />}>
-                  <Route index element={<Dashboard />} />
-                  {/* Recipe detail page — must appear before the list route so
-                      React Router resolves /app/recipes/:id correctly. */}
-                  <Route path="recipes/:id" element={<RecipeDetail />} />
-                  <Route path="recipes" element={<Recipes />} />
-                  <Route path="ingredients" element={<Ingredients />} />
-                  <Route path="shopping-list" element={<ShoppingList />} />
-                  {/* Persistent in-store shopping checklist (KALMIO-375 / C12) */}
-                  <Route path="shop/:planId" element={<Navigate to="/app/shopping-list" replace />} />
-                  <Route path="fridge" element={<Fridge />} />
-                  <Route path="grooming" element={<Grooming />} />
-                  {/* retail-products legacy path — redirect to admin route (KALMIO-305) */}
-                  <Route path="retail-products" element={<Navigate to="/app/admin/retail/products" replace />} />
-                  {/* /app/shopping → canonical /app/shopping-list */}
-                  <Route path="shopping" element={<Navigate to="/app/shopping-list" replace />} />
-                  <Route path="settings" element={<Settings />} />
-                  <Route path="profile" element={<Profile />} />
-                  {/* Preferences page folded into Profile tabs (KALMIO).
-                      Legacy bookmarks land on the Diet tab. */}
-                  <Route path="preferences" element={<Navigate to="/app/profile?tab=diet" replace />} />
-                  <Route path="grove" element={<Grove />} />
-                  {/* Kalmio Prémium — Barion recurring card subscription */}
-                  <Route path="premium" element={<Premium />} />
-                  <Route path="premium/success" element={<PremiumSuccess />} />
-                  {/* Founding Member — bank transfer only; the Barion success page is gone */}
-                  <Route path="founding-member" element={<FoundingMember />} />
-                  <Route path="founding-member/success" element={<Navigate to="/app/founding-member" replace />} />
-                  <Route path="family" element={<Family />} />
-                  {/* The cart is the shopping list — one surface (KALMIO consolidation) */}
-                  <Route path="cart" element={<Navigate to="/app/shopping-list" replace />} />
-                  <Route path="cart/:cartId/receipt" element={<ReceiptScanPage />} />
-                  <Route path="members/:memberId" element={<MemberView />} />
-                  <Route path="plans" element={<Plans />} />
-                  <Route path="plans/new" element={<PlanCreate />} />
-                  <Route path="plans/:id" element={<PlanDetail />} />
-                  {/* Schedules / Rhythm — redirected to Plans after KALMIO-306 nav consolidation.
-                      Backend entities are preserved; scheduling is now a tab on Plan detail. */}
-                  <Route path="schedules" element={<Navigate to="/app/plans" replace />} />
-                  <Route path="schedules/new" element={<Navigate to="/app/plans" replace />} />
-                  <Route path="schedules/:id" element={<ScheduleDetail />} />
-                  <Route path="calendar" element={<Navigate to="/app?view=calendar" replace />} />
-                  {import.meta.env.DEV && PlantingPreview && DiofaPreview && TasteSwipePreview && (
-                    <>
-                      <Route path="_preview/planting" element={<Suspense fallback={null}><PlantingPreview /></Suspense>} />
-                      <Route path="_preview/diofa" element={<Suspense fallback={null}><DiofaPreview /></Suspense>} />
-                      <Route path="_preview/taste-swipe" element={<Suspense fallback={null}><TasteSwipePreview /></Suspense>} />
-                    </>
-                  )}
-                  <Route element={<AdminRoute />}>
-                    <Route path="admin/users" element={<UserManagement />} />
-                    <Route path="admin/ip-vault" element={<IpVault />} />
-                    <Route path="admin/content-review" element={<ContentReview />} />
-                    {/* Recipe families admin (W10 / recipe-families epic) */}
-                    <Route path="admin/recipe-families" element={<RecipeFamilies />} />
-                    {/* Retail routes moved under admin (KALMIO-305) */}
-                    <Route path="admin/retail/products" element={<RetailProducts />} />
-                    <Route path="admin/retail/providers" element={<RetailProviders />} />
-                    {/* Kalmio Move demonstration review queue (movement-prd.md §12.4) */}
-                    <Route path="admin/move/review" element={<MoveReviewQueue />} />
-                    {/* Founding Member bank-transfer orders — confirm / cancel */}
-                    <Route path="admin/founding-member/transfers" element={<TransferOrders />} />
-                  </Route>
+      {/* The BrowserRouter lives in main.tsx, above PersistingShell (see there). */}
+      <PageViewTracker />
+      <MoveHostRedirect />
+      <CookieConsent />
+      <AuthProvider>
+        <BarionIdentity />
+        {!OFF_MOVE_LANDING && <Routes>
+          {/* move.kalmio.hu holds only the Move landing; www keeps it at /move */}
+          <Route path="/" element={isMoveHost() ? <MoveLandingRoute /> : <LandingPage />} />
+          <Route path="/auth" element={<Auth />} />
+          <Route path="/auth/callback" element={<AuthCallback />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/terms" element={<Terms />} />
+          {/* Kalmio Move public landing — leads straight into /app/move/start (D8 rule 9) */}
+          <Route path="/move" element={<MoveLandingRoute />} />
+          {/* Guest Founding Member order — PUBLIC, bank transfer only. The confirmed
+              order is claimed after the buyer registers. */}
+          <Route path="/founding-member" element={<GuestFoundingMember />} />
+          {/* Legacy guest Barion return page — kept for sessions started before the
+              switch to bank transfer and for links in sent emails. */}
+          <Route path="/founding-member/success" element={<GuestFoundingMemberSuccess />} />
+          <Route element={<ProtectedRoute />}>
+            {/* Claim a settled guest payment. OUTSIDE OnboardingGate so a brand-new
+                user is granted membership before being routed into onboarding. */}
+            <Route path="/founding-member/claim" element={<GuestFoundingMemberClaim />} />
+            {/* Full-screen onboarding flow — no AppShell sidebar/nav chrome.
+                These routes are intentionally OUTSIDE OnboardingGate so that
+                new users can reach them before completing the flow. */}
+            <Route path="/app/onboarding" element={<OnboardingShell />} />
+            {/* Conversational onboarding alternative — E11.7, premium-only */}
+            <Route path="/app/onboarding/conversational" element={<ConversationalOnboarding />} />
+            {/* Kalmio Move start flow and full-screen player — OUTSIDE OnboardingGate's
+                nutrition logic and outside both shells (movement-build-contract.md §2). */}
+            <Route path="/app/move/start" element={<MoveStartRoute />} />
+            <Route path="/app/move/session/:sessionId" element={<MovePlayerRoute />} />
+            {/* OnboardingGate — redirects first-time users to /app/onboarding.
+                Passes through for users who have completed or skipped onboarding.
+                See src/components/OnboardingGate.tsx — KALMIO-45. */}
+            <Route element={<OnboardingGate />}>
+              {/* Cook mode is rendered OUTSIDE AppShell so it can claim every
+                  pixel for the phone-propped-in-the-kitchen experience. */}
+              <Route path="/app/recipes/:id/cook" element={<CookMode />} />
+              <Route path="/app/retail/connect/callback" element={<RetailConnectCallback />} />
+              {/* Kalmio Move space — its own shell with four destinations (D8 rule 2).
+                  The gate always lets /app/move/* through. */}
+              <Route path="/app/move/*" element={<MoveRoutes />} />
+              <Route path="/app" element={<AppShell />}>
+                <Route index element={<Dashboard />} />
+                {/* Recipe detail page — must appear before the list route so
+                    React Router resolves /app/recipes/:id correctly. */}
+                <Route path="recipes/:id" element={<RecipeDetail />} />
+                <Route path="recipes" element={<Recipes />} />
+                <Route path="ingredients" element={<Ingredients />} />
+                <Route path="shopping-list" element={<ShoppingList />} />
+                {/* Persistent in-store shopping checklist (KALMIO-375 / C12) */}
+                <Route path="shop/:planId" element={<Navigate to="/app/shopping-list" replace />} />
+                <Route path="fridge" element={<Fridge />} />
+                <Route path="grooming" element={<Grooming />} />
+                {/* retail-products legacy path — redirect to admin route (KALMIO-305) */}
+                <Route path="retail-products" element={<Navigate to="/app/admin/retail/products" replace />} />
+                {/* /app/shopping → canonical /app/shopping-list */}
+                <Route path="shopping" element={<Navigate to="/app/shopping-list" replace />} />
+                <Route path="settings" element={<Settings />} />
+                <Route path="profile" element={<Profile />} />
+                {/* Preferences page folded into Profile tabs (KALMIO).
+                    Legacy bookmarks land on the Diet tab. */}
+                <Route path="preferences" element={<Navigate to="/app/profile?tab=diet" replace />} />
+                <Route path="grove" element={<Grove />} />
+                {/* Kalmio Prémium — Barion recurring card subscription */}
+                <Route path="premium" element={<Premium />} />
+                <Route path="premium/success" element={<PremiumSuccess />} />
+                {/* Founding Member — bank transfer only; the Barion success page is gone */}
+                <Route path="founding-member" element={<FoundingMember />} />
+                <Route path="founding-member/success" element={<Navigate to="/app/founding-member" replace />} />
+                <Route path="family" element={<Family />} />
+                {/* The cart is the shopping list — one surface (KALMIO consolidation) */}
+                <Route path="cart" element={<Navigate to="/app/shopping-list" replace />} />
+                <Route path="cart/:cartId/receipt" element={<ReceiptScanPage />} />
+                <Route path="members/:memberId" element={<MemberView />} />
+                <Route path="plans" element={<Plans />} />
+                <Route path="plans/new" element={<PlanCreate />} />
+                <Route path="plans/:id" element={<PlanDetail />} />
+                {/* Schedules / Rhythm — redirected to Plans after KALMIO-306 nav consolidation.
+                    Backend entities are preserved; scheduling is now a tab on Plan detail. */}
+                <Route path="schedules" element={<Navigate to="/app/plans" replace />} />
+                <Route path="schedules/new" element={<Navigate to="/app/plans" replace />} />
+                <Route path="schedules/:id" element={<ScheduleDetail />} />
+                <Route path="calendar" element={<Navigate to="/app?view=calendar" replace />} />
+                {import.meta.env.DEV && PlantingPreview && DiofaPreview && TasteSwipePreview && (
+                  <>
+                    <Route path="_preview/planting" element={<Suspense fallback={null}><PlantingPreview /></Suspense>} />
+                    <Route path="_preview/diofa" element={<Suspense fallback={null}><DiofaPreview /></Suspense>} />
+                    <Route path="_preview/taste-swipe" element={<Suspense fallback={null}><TasteSwipePreview /></Suspense>} />
+                  </>
+                )}
+                <Route element={<AdminRoute />}>
+                  <Route path="admin/users" element={<UserManagement />} />
+                  <Route path="admin/ip-vault" element={<IpVault />} />
+                  <Route path="admin/content-review" element={<ContentReview />} />
+                  {/* Recipe families admin (W10 / recipe-families epic) */}
+                  <Route path="admin/recipe-families" element={<RecipeFamilies />} />
+                  {/* Retail routes moved under admin (KALMIO-305) */}
+                  <Route path="admin/retail/products" element={<RetailProducts />} />
+                  <Route path="admin/retail/providers" element={<RetailProviders />} />
+                  {/* Kalmio Move demonstration review queue (movement-prd.md §12.4) */}
+                  <Route path="admin/move/review" element={<MoveReviewQueue />} />
+                  {/* Founding Member bank-transfer orders — confirm / cancel */}
+                  <Route path="admin/founding-member/transfers" element={<TransferOrders />} />
                 </Route>
               </Route>
             </Route>
-            <Route path="/oauth/consent" element={<OAuthConsent />} />
-            <Route path="/craft" element={<CraftConference />} />
-            <Route path="/vault" element={<InvestorVault />} />
-            <Route path="/valuation" element={<Valuation />} />
-            <Route path="/timeline" element={<CaptainsBridge />} />
-            <Route path="/blog" element={<BlogIndex />} />
-            <Route path="/blog/:slug" element={<BlogPost />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>}
-        </AuthProvider>
-      </BrowserRouter>
+          </Route>
+          <Route path="/oauth/consent" element={<OAuthConsent />} />
+          <Route path="/craft" element={<CraftConference />} />
+          <Route path="/vault" element={<InvestorVault />} />
+          <Route path="/valuation" element={<Valuation />} />
+          <Route path="/timeline" element={<CaptainsBridge />} />
+          <Route path="/blog" element={<BlogIndex />} />
+          <Route path="/blog/:slug" element={<BlogPost />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>}
+      </AuthProvider>
     </>
   )
 }

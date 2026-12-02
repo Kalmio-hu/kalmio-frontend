@@ -577,10 +577,10 @@ export function Auth() {
                                 onChange={(e) => { setPassword(e.target.value); setError(null) }}
                                 className="h-11 rounded-xl flex-1"
                               />
+                              {/* The form's only submit button, so Enter in either field signs in with the password. */}
                               <Button
-                                type="button"
+                                type="submit"
                                 disabled={!password || passwordLoading || passkeyLoading || googleLoading || appleLoading || emailLoading}
-                                onClick={form.handleSubmit(signInWithPassword)}
                                 className="h-11 rounded-xl bg-midnight-black hover:bg-midnight-black/90 text-white px-4 text-sm font-medium whitespace-nowrap"
                               >
                                 {passwordLoading ? <Loader2 size={15} className="animate-spin" /> : t('auth.signInWithPassword')}

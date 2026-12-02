@@ -1,5 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { BrowserRouter } from 'react-router-dom'
 import { SplashScreen } from '@capacitor/splash-screen'
 import './index.css'
 import './i18n'
@@ -8,9 +9,15 @@ import { PersistingShell } from '@/components/PersistingShell'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <PersistingShell>
-      <App />
-    </PersistingShell>
+    {/* The router sits above PersistingShell on purpose: the shell remounts its subtree when the
+        signed-in user changes, and a router inside it was recreated at sign-in, so the
+        navigation the sign-in page had just made was lost (address bar on /app, sign-in page
+        still on screen). */}
+    <BrowserRouter>
+      <PersistingShell>
+        <App />
+      </PersistingShell>
+    </BrowserRouter>
   </StrictMode>,
 )
 

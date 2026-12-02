@@ -3,7 +3,7 @@
  *
  * Multi-step onboarding container.  Owns:
  *   1. An 8-step progress indicator (OnboardingProgressBar, top of screen).
- *   2. A "Kihagyom most" link visible from step 2 onward (SkipConfirmModal).
+ *   2. A "Kihagyom most" link on every step, the welcome step included (SkipConfirmModal).
  *   3. Resume: reads the last persisted step from localStorage on mount
  *      and lands the returning user there automatically.
  *   4. Step content: renders a step-specific content panel.
@@ -252,7 +252,7 @@ function TasteSwipeStep({ onContinue }: TasteSwipeStepProps) {
 // kept in the codebase for standalone use but is no longer wired into the shell.
 
 // ---------------------------------------------------------------------------
-// Welcome step (step 1) — always shown first, cannot be skipped
+// Welcome step (step 1) — always shown first; the header skip link leaves the whole flow
 // ---------------------------------------------------------------------------
 
 interface WelcomeStepProps {
@@ -508,17 +508,16 @@ export function OnboardingShell() {
             </Link>
           )}
 
-          {/* Skip link: visible from step 2 onward */}
-          {currentStep >= 2 && (
-            <button
-              type="button"
-              onClick={() => setSkipModalOpen(true)}
-              className="ml-4 shrink-0 text-sm text-[#6B6460] underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F28C28] focus-visible:ring-offset-2 rounded"
-              aria-label={t('onboarding.shell.skipAriaLabel')}
-            >
-              {t('onboarding.shell.skip')}
-            </button>
-          )}
+          {/* Skip link: on every step, the welcome step too (a returning reviewer or a
+              user who already knows the app must not be forced through eight steps). */}
+          <button
+            type="button"
+            onClick={() => setSkipModalOpen(true)}
+            className="ml-4 shrink-0 text-sm text-[#6B6460] underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F28C28] focus-visible:ring-offset-2 rounded"
+            aria-label={t('onboarding.shell.skipAriaLabel')}
+          >
+            {t('onboarding.shell.skip')}
+          </button>
         </header>
 
         {/* ---- Mobile-only planting scene (hidden on md+) ---- */}
