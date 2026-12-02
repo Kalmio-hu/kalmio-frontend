@@ -278,9 +278,15 @@ export function Auth() {
     if (!password) return
     setPasswordLoading(true)
     setError(null)
-    const { error } = await supabase.auth.signInWithPassword({ email, password })
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password })
     setPasswordLoading(false)
     if (error) { setError(t(mapAuthError(error))); return }
+    // Put the session in the store before navigating: onAuthStateChange delivers it a tick
+    // later, and ProtectedRoute would bounce an empty store straight back to /auth.
+    if (data.session) {
+      setSession(data.session)
+      identify(data.session.user.id)
+    }
     capture('signin_completed', { method: 'password' })
     goToReturn(navigate, nextPath)
   }
@@ -304,7 +310,7 @@ export function Auth() {
     if (step.mode !== 'sent') return
     setOtpLoading(true)
     setError(null)
-    const { error } = await supabase.auth.verifyOtp({
+    const { data, error } = await supabase.auth.verifyOtp({
       type: 'email',
       email: step.email,
       token: otpCode.trim(),
@@ -314,8 +320,11 @@ export function Auth() {
       setError(t(mapAuthError(error)))
       return
     }
-    // Session is set by the Supabase onAuthStateChange listener that already
-    // exists in the app shell — navigation happens via the existing auth callback.
+    // Same as the password path: store the session before navigating so ProtectedRoute sees it.
+    if (data.session) {
+      setSession(data.session)
+      identify(data.session.user.id)
+    }
     capture('signin_completed', { method: 'otp' })
     goToReturn(navigate, nextPath)
   }
