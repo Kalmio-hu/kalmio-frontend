@@ -3818,5 +3818,110 @@
     "copy": "Másolás",
     "copied": "Másolva",
     "copyAria": "{{label}} másolása"
+  },
+  "christmas": {
+    "pageTitle": "Karácsonyi menü könnyebben · Kalmio",
+    "navTag": "Ünnepi menü 2026",
+    "hero": {
+      "eyebrow": "Kalmio ünnepi menü · 2026",
+      "headline": "Karácsonyi menü, amely után jólesik felállni az asztaltól.",
+      "sub": "Halászlé, töltött káposzta, sült hal, krumplisaláta. Az ízek a régiek, a tányér könnyebb. Hat recept négy főre, kimért adagokkal és pontos tápértékkel."
+    },
+    "cta": {
+      "label": "Kérem a recepteket e-mailben",
+      "sending": "Küldjük a recepteket…",
+      "hint": "Ingyenes regisztráció után azonnal küldjük. Bankkártya nem kell hozzá.",
+      "error": "Most nem sikerült elküldeni a levelet. Próbáld meg újra pár perc múlva."
+    },
+    "sent": {
+      "title": "Elküldtük a recepteket.",
+      "body": "A levél erre a címre ment: {{email}}. Ha pár percen belül nem érkezik meg, nézz be a Promóciók és a Spam mappába is.",
+      "openApp": "Megnézem a Kalmióban",
+      "resend": "Kérem újra"
+    },
+    "menu": {
+      "eyebrow": "A menü",
+      "headline": "Hat fogás, egy nyugodt szenteste.",
+      "intro": "Négy főre terveztük. Minden fogás elkészíthető előre, vagy magától sül a sütőben. Így a vendégeid mellett ülsz, nem a tűzhely mellett állsz.",
+      "kcal": "{{value}} kcal",
+      "protein": "{{value}} g fehérje",
+      "minutes": "{{value}} perc",
+      "hours": "{{h}} óra",
+      "hoursMinutes": "{{h}} óra {{m}} perc",
+      "footnote": "A tápértékek egy adagra vonatkoznak. Az idő az előkészítést és a sütést-főzést együtt jelenti."
+    },
+    "dishes": {
+      "halaszle": {
+        "course": "Leves",
+        "name": "Harcsahalászlé filéből",
+        "description": "Szálka nélkül, sűrű, pirospaprikás alaplével. A hal csak a végén kerül bele, ezért egyben marad és omlós."
+      },
+      "sullo": {
+        "course": "Főétel",
+        "name": "Diós bundában sült süllőfilé",
+        "description": "A rántott hal ünnepi rokona. Bő olaj helyett sütőben sül, a bundája darált dió és zabpehely, ezért ropogós és tartalmas."
+      },
+      "krumplisalata": {
+        "course": "Köret",
+        "name": "Joghurtos-almás krumplisaláta",
+        "description": "Majonéz helyett görög joghurt és mustár, mellé savanykás alma és lilahagyma. Előző este érdemes elkészíteni, hogy összeérjenek az ízek."
+      },
+      "toltottKaposzta": {
+        "course": "Főétel",
+        "name": "Pulykás töltött káposzta",
+        "description": "Pulykacombbal, barna rizzsel és füstölt paprikával. Ugyanaz az illat a konyhában, jóval kevesebb zsírral. Másnap még finomabb."
+      },
+      "cekla": {
+        "course": "Saláta",
+        "name": "Sült cékla narancsos-diós salátával",
+        "description": "Sütőben megpuhult, édes cékla, narancsgerezdek, pirított dió. Friss, savanykás ellenpont a tartalmasabb fogások mellé."
+      },
+      "sultAlma": {
+        "course": "Desszert",
+        "name": "Fahéjas sült alma túrós-diós töltelékkel",
+        "description": "Túróval, dióval és kevés mézzel töltve. Megsül, amíg vacsoráztok, és az egész lakást bejárja a fahéj illata."
+      }
+    },
+    "why": {
+      "eyebrow": "Miért könnyebb",
+      "headline": "Ugyanaz az ünnep. Kevesebb olaj, több fehérje.",
+      "oven": {
+        "title": "Sütő a bő olaj helyett",
+        "body": "A hal bundája a sütőben pirul ropogósra. Nem szívja meg magát olajjal, és a konyhában sem marad olajszag."
+      },
+      "yoghurt": {
+        "title": "Joghurt a majonéz helyett",
+        "body": "A krumplisaláta ugyanolyan krémes marad. A tányérra fehérje kerül, a fölösleges zsír pedig kimarad."
+      },
+      "portions": {
+        "title": "Pontosan kimért adagok",
+        "body": "Minden recepthez megkapod az egy adagra számolt tápértéket. Tudod, mit eszel, és közben semmit sem kell számolgatnod."
+      }
+    },
+    "how": {
+      "eyebrow": "Így kapod meg",
+      "headline": "Három lépés, két perc.",
+      "register": {
+        "title": "Regisztrálsz, ingyen",
+        "body": "Elég egy e-mail-cím. Jelszót sem kell kitalálnod, a belépéshez levélben küldünk kódot."
+      },
+      "mail": {
+        "title": "Megkapod a hat receptet",
+        "body": "Hozzávalókkal, lépésekkel és tápértékkel, egyetlen levélben. Ki is nyomtathatod."
+      },
+      "list": {
+        "title": "A Kalmio megírja a bevásárlólistát",
+        "body": "A receptek az alkalmazásban is várnak. Tedd őket az ünnepi hét tervébe, és a Kalmio összesíti, mit kell megvenned."
+      }
+    },
+    "closing": {
+      "headline": "Idén legyen könnyű az ünnep.",
+      "body": "A recepteket egyszer küldjük el. Hírlevélre ezzel nem iratkozol fel."
+    },
+    "footer": {
+      "note": "© 2026 Kalmio · Jó étvágyat és békés ünnepeket.",
+      "privacy": "Adatkezelés",
+      "terms": "ÁSZF"
+    }
   }
 }

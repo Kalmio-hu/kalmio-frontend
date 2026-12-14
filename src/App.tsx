@@ -63,6 +63,7 @@ import { CookMode } from '@/pages/CookMode'
 import { RetailConnectCallback } from '@/pages/RetailConnectCallback'
 import { RecipeDetail } from '@/pages/RecipeDetail'
 import { CraftConference } from '@/pages/CraftConference'
+import { Christmas } from '@/pages/Christmas'
 import { MoveReviewQueue } from '@/pages/admin/MoveReviewQueue'
 // Kalmio Move — loaded on demand through the feature index only (movement-prd.md D8).
 import { MoveRoutes, MoveStartRoute, MovePlayerRoute, MoveLandingRoute } from '@/features/move'
@@ -288,6 +289,8 @@ export default function App() {
           </Route>
           <Route path="/oauth/consent" element={<OAuthConsent />} />
           <Route path="/craft" element={<CraftConference />} />
+          <Route path="/karacsony" element={<Christmas />} />
+          <Route path="/christmas" element={<Navigate to="/karacsony" replace />} />
           <Route path="/vault" element={<InvestorVault />} />
           <Route path="/valuation" element={<Valuation />} />
           <Route path="/timeline" element={<CaptainsBridge />} />

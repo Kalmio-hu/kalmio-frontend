@@ -3818,5 +3818,110 @@
     "copy": "Copy",
     "copied": "Copied",
     "copyAria": "Copy {{label}}"
+  },
+  "christmas": {
+    "pageTitle": "A lighter Christmas menu · Kalmio",
+    "navTag": "Festive menu 2026",
+    "hero": {
+      "eyebrow": "Kalmio festive menu · 2026",
+      "headline": "A Christmas menu you can get up from the table after.",
+      "sub": "Fisherman's soup, stuffed cabbage, baked fish, potato salad. The flavours are the old ones, the plate is lighter. Six recipes for four, with measured portions and exact nutrition."
+    },
+    "cta": {
+      "label": "Send me the recipes",
+      "sending": "Sending the recipes…",
+      "hint": "We send them right after a free sign-up. No card needed.",
+      "error": "We could not send the e-mail just now. Please try again in a few minutes."
+    },
+    "sent": {
+      "title": "The recipes are on their way.",
+      "body": "We sent the e-mail to {{email}}. If it has not arrived in a few minutes, check Promotions and Spam too.",
+      "openApp": "Open them in Kalmio",
+      "resend": "Send again"
+    },
+    "menu": {
+      "eyebrow": "The menu",
+      "headline": "Six courses, one calm Christmas Eve.",
+      "intro": "Planned for four. Every course can be made ahead or looks after itself in the oven, so you sit with your guests instead of standing at the stove.",
+      "kcal": "{{value}} kcal",
+      "protein": "{{value}} g protein",
+      "minutes": "{{value}} min",
+      "hours": "{{h}} h",
+      "hoursMinutes": "{{h}} h {{m}} min",
+      "footnote": "Nutrition values are per serving. Time covers preparation and cooking together."
+    },
+    "dishes": {
+      "halaszle": {
+        "course": "Soup",
+        "name": "Catfish fisherman's soup from fillet",
+        "description": "No bones, a thick paprika broth. The fish goes in only at the end, so it stays whole and tender."
+      },
+      "sullo": {
+        "course": "Main",
+        "name": "Walnut-crusted baked zander fillet",
+        "description": "The festive cousin of fried fish. Baked instead of deep-fried, with a crust of ground walnut and oats that stays crisp and filling."
+      },
+      "krumplisalata": {
+        "course": "Side",
+        "name": "Potato salad with yoghurt and apple",
+        "description": "Greek yoghurt and mustard instead of mayonnaise, with tart apple and red onion. Best made the evening before, so the flavours settle."
+      },
+      "toltottKaposzta": {
+        "course": "Main",
+        "name": "Stuffed cabbage with turkey",
+        "description": "Turkey thigh, brown rice and smoked paprika. The same smell in the kitchen, with far less fat. Even better the next day."
+      },
+      "cekla": {
+        "course": "Salad",
+        "name": "Roast beetroot with orange and walnut salad",
+        "description": "Sweet oven-roasted beetroot, orange segments, toasted walnuts. A fresh, tart counterpoint to the richer courses."
+      },
+      "sultAlma": {
+        "course": "Dessert",
+        "name": "Cinnamon baked apple with curd cheese and walnuts",
+        "description": "Filled with curd cheese, walnuts and a little honey. It bakes while you eat, and the whole home smells of cinnamon."
+      }
+    },
+    "why": {
+      "eyebrow": "Why it is lighter",
+      "headline": "The same celebration. Less oil, more protein.",
+      "oven": {
+        "title": "The oven instead of deep oil",
+        "body": "The crust crisps up in the oven. It does not soak up oil, and the kitchen does not smell of frying."
+      },
+      "yoghurt": {
+        "title": "Yoghurt instead of mayonnaise",
+        "body": "The potato salad stays just as creamy. Protein goes on the plate, the needless fat stays out."
+      },
+      "portions": {
+        "title": "Measured portions",
+        "body": "Every recipe comes with nutrition per serving. You know what you are eating, and you never have to count."
+      }
+    },
+    "how": {
+      "eyebrow": "How to get it",
+      "headline": "Three steps, two minutes.",
+      "register": {
+        "title": "Sign up, free",
+        "body": "An e-mail address is enough. No password to invent, we mail you a sign-in code."
+      },
+      "mail": {
+        "title": "Get the six recipes",
+        "body": "Ingredients, steps and nutrition in a single e-mail. Print it if you like."
+      },
+      "list": {
+        "title": "Kalmio writes the shopping list",
+        "body": "The recipes wait for you in the app too. Put them into your festive week and Kalmio adds up what you need to buy."
+      }
+    },
+    "closing": {
+      "headline": "Make the holiday a light one this year.",
+      "body": "We send the recipes once. This does not sign you up for a newsletter."
+    },
+    "footer": {
+      "note": "© 2026 Kalmio · Enjoy your meal and happy holidays.",
+      "privacy": "Privacy",
+      "terms": "Terms"
+    }
   }
 }
