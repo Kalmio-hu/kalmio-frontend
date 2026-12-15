@@ -1372,6 +1372,15 @@
     }
   },
   "landing": {
+    "christmas": {
+      "pillTag": "Ünnepi menü",
+      "pillText": "Hat könnyebb karácsonyi recept",
+      "eyebrow": "Karácsonyi menü 2026",
+      "title": "Idén legyen könnyű az ünnepi asztal.",
+      "body": "Halászlé, diós bundában sült süllő, pulykás töltött káposzta, sült alma. Hat recept négy főre, ingyenes regisztráció után e-mailben küldjük.",
+      "cta": "Megnézem a menüt",
+      "photoAlt": "Ünnepi asztal a Kalmio karácsonyi menüjének hat fogásával"
+    },
     "nav": {
       "cta": "Próbáld ki",
       "ctaLoggedIn": "Megnyitom"

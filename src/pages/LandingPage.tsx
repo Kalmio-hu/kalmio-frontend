@@ -8,6 +8,9 @@ import { useAuthStore } from '@/store/auth'
 import { ArrowRight, CheckCircle2, XCircle, Clock, Leaf, ShoppingCart } from 'lucide-react'
 import { getLatestPostsForLanding, type BlogCategory } from '@/data/blog'
 import { FoundingMemberPromo } from '@/pages/landing/FoundingMemberPromo'
+import { ChristmasBanner, ChristmasPill, Snowfall } from '@/pages/landing/ChristmasTouch'
+import { isChristmasCampaignLive } from '@/lib/season'
+import { useChristmasFont } from '@/hooks/useChristmasFont'
 
 const categoryColor: Record<BlogCategory, string> = {
   Roadmap: 'bg-[#F28C28]/15 text-[#F28C28]',
@@ -111,6 +114,9 @@ export function LandingPage() {
   const { t } = useTranslation()
   const user = useAuthStore((s) => s.user)
   const [scrolled, setScrolled] = useState(false)
+  // The Christmas menu campaign decorates the page until Epiphany (lib/season.ts).
+  const christmas = isChristmasCampaignLive()
+  useChristmasFont(christmas)
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 60)
@@ -196,8 +202,10 @@ export function LandingPage() {
           src="/assets/hero_anim.mp4"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/80" />
+        {christmas && <Snowfall />}
 
         <div className="relative z-10 text-white px-6 max-w-3xl mx-auto">
+          {christmas && <ChristmasPill />}
           {/* KALMIO-405 — cumulative animation delays (was 0.2 → 0.65s) left
               the hero blank for ~1.2s on cold load, which read as a broken
               page. Render content immediately; the fade-in (no y-shift, no
@@ -255,6 +263,8 @@ export function LandingPage() {
           </div>
         </motion.div>
       </section>
+
+      {christmas && <ChristmasBanner />}
 
       {/* ── Pain Points ── */}
       <section className="bg-[#1A1A1A] py-20 sm:py-28 px-6">

@@ -1372,6 +1372,15 @@
     }
   },
   "landing": {
+    "christmas": {
+      "pillTag": "Festive menu",
+      "pillText": "Six lighter Christmas recipes",
+      "eyebrow": "Christmas menu 2026",
+      "title": "Make the festive table a light one this year.",
+      "body": "Fisherman's soup, walnut-crusted zander, stuffed cabbage with turkey, baked apple. Six recipes for four, mailed to you after a free sign-up.",
+      "cta": "See the menu",
+      "photoAlt": "A festive table with the six courses of Kalmio's Christmas menu"
+    },
     "nav": {
       "cta": "Try it",
       "ctaLoggedIn": "Open App"

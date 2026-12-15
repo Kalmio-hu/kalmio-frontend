@@ -418,3 +418,44 @@ main.flex-1.overflow-y-auto {
   padding-bottom: var(--consent-banner-h, 0px);
   scroll-padding-bottom: var(--consent-banner-h, 0px);
 }
+
+/* ── Christmas 2026 (landing page, pages/landing/ChristmasTouch.tsx) ───────── */
+.kalmio-snowflake {
+  position: absolute;
+  top: -12px;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+  animation-name: kalmio-snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+@keyframes kalmio-snow-fall {
+  from { transform: translate3d(0, -4vh, 0); }
+  to   { transform: translate3d(var(--kalmio-snow-drift, 0px), 106vh, 0); }
+}
+
+.kalmio-light {
+  box-shadow: 0 0 10px 2px currentColor;
+  animation: kalmio-light-glow 2.4s ease-in-out infinite;
+}
+
+@keyframes kalmio-light-glow {
+  0%, 100% { opacity: 1; filter: brightness(1.15); }
+  50%      { opacity: 0.55; filter: brightness(0.85); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kalmio-snow { display: none; }
+  .kalmio-light { animation: none; }
+}
+
+.blog-prose img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  margin: 1.75rem 0;
+}

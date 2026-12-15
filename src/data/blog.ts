@@ -34,6 +34,8 @@ import substitutesEn from './posts/cheaper-substitutes.en.md?raw'
 import substitutesHu from './posts/cheaper-substitutes.hu.md?raw'
 import roadmapEn from './posts/autumn-roadmap.en.md?raw'
 import roadmapHu from './posts/autumn-roadmap.hu.md?raw'
+import christmasEn from './posts/a-lighter-christmas-table.en.md?raw'
+import christmasHu from './posts/a-lighter-christmas-table.hu.md?raw'
 
 export type BlogCategory = 'Roadmap' | 'Feature' | 'Nutrition' | 'News'
 
@@ -51,6 +53,20 @@ export interface BlogPost {
 }
 
 export const posts: BlogPost[] = [
+  {
+    slug: 'a-lighter-christmas-table',
+    date: '2026-12-15',
+    category: 'Nutrition',
+    titleEn: 'A Christmas table you can get up from',
+    titleHu: 'Karácsonyi asztal, amelytől jólesik felállni',
+    excerptEn:
+      'Fish, cabbage, potatoes, walnuts, apples: the Hungarian Christmas table could be a dietitian\'s shopping list. Six lighter festive recipes for four, with the same flavours, sent by e-mail after a free sign-up.',
+    excerptHu:
+      'Hal, káposzta, krumpli, dió, alma: a magyar karácsonyi asztal akár egy dietetikus bevásárlólistája is lehetne. Hat könnyebb ünnepi recept négy főre, a megszokott ízekkel, ingyenes regisztráció után e-mailben.',
+    readingTimeMin: 3,
+    contentEn: christmasEn,
+    contentHu: christmasHu,
+  },
   {
     slug: 'your-shops-your-prices',
     date: '2026-09-04',

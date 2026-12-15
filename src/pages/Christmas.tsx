@@ -20,6 +20,7 @@ import { useAuthStore } from '@/store/auth'
 import { campaignService } from '@/services/campaign'
 import { capture } from '@/lib/analytics'
 import { LanguageSwitcher } from '@/components/LanguageSwitcher'
+import { useChristmasFont } from '@/hooks/useChristmasFont'
 
 const PINE = '#0F241B'
 const PINE_SOFT = '#17352A'
@@ -56,18 +57,6 @@ function formatDuration(minutes: number, t: TFunction): string {
   const h = Math.floor(minutes / 60)
   const m = minutes % 60
   return m === 0 ? t('christmas.menu.hours', { h }) : t('christmas.menu.hoursMinutes', { h, m })
-}
-
-function useChristmasFont() {
-  useEffect(() => {
-    const id = 'kalmio-christmas-font'
-    if (document.getElementById(id)) return
-    const link = document.createElement('link')
-    link.id = id
-    link.rel = 'stylesheet'
-    link.href = 'https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap'
-    document.head.appendChild(link)
-  }, [])
 }
 
 function Ornament({ className = '' }: { className?: string }) {
