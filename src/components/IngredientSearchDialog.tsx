@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
 import { Spinner } from '@/components/ui/spinner'
 import { ingredientsService } from '@/services/ingredients'
+import { getIngredientName, pickerIngredients, type SupportedLocale } from '@/lib/i18nIngredient'
 import type { Ingredient } from '@/types'
 
 const CATEGORY_COLOR: Record<string, 'green' | 'orange' | 'gray' | 'black'> = {
@@ -30,7 +31,8 @@ export function IngredientSearchDialog({
   onSelect,
   excludeIds = [],
 }: IngredientSearchDialogProps) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const lang: SupportedLocale = i18n.language?.startsWith('hu') ? 'hu' : 'en'
   const [query, setQuery] = useState('')
 
   const { data: ingredients = [], isLoading } = useQuery({
@@ -39,15 +41,9 @@ export function IngredientSearchDialog({
     staleTime: 30_000,
   })
 
-  const filtered = ingredients.filter(ing => {
-    if (excludeIds.includes(ing.id)) return false
-    if (!query.trim()) return true
-    const q = query.toLowerCase()
-    return (
-      ing.name.toLowerCase().includes(q) ||
-      (ing.aliases ?? []).some(a => a.toLowerCase().includes(q))
-    )
-  })
+  // Names show in the reader's language; the search matches either language so
+  // "mandula" and "almond" both find the same ingredient.
+  const filtered = pickerIngredients(ingredients, query, lang, excludeIds)
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -82,7 +78,7 @@ export function IngredientSearchDialog({
                   onClick={() => { onSelect(ing); onOpenChange(false); setQuery('') }}
                   className="w-full text-left px-3 py-2.5 rounded-[12px] hover:bg-[#F9F7F2] flex items-center justify-between gap-3 transition-colors"
                 >
-                  <span className="font-medium text-sm text-[#1A1A1A]">{ing.name}</span>
+                  <span className="font-medium text-sm text-[#1A1A1A]">{getIngredientName(ing, lang)}</span>
                   <div className="flex items-center gap-2 shrink-0">
                     <span className="text-xs text-gray-400">
                       {ing.macros.kcal.toFixed(0)} kcal

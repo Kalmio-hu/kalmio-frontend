@@ -126,7 +126,7 @@ export function BulkDispositionModal({
                 const current = perSlot[slot.plannedMealId] ?? globalDisposition
                 return (
                   <div key={slot.plannedMealId} className="rounded-xl border border-[#e5e7eb] p-3">
-                    <p className="text-xs text-[#6b7280] mb-1">{slot.date} · {slot.mealType}</p>
+                    <p className="text-xs text-[#6b7280] mb-1">{slot.date} · {t(`plan.mealTypes.${slot.mealType}`, { defaultValue: slot.mealType })}</p>
                     <p className="text-sm font-semibold text-[#1a1a1a] mb-2 truncate">
                       {slot.recipeName ?? t('member.slot.noRecipe')}
                     </p>

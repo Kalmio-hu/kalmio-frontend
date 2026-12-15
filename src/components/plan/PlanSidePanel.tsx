@@ -17,6 +17,7 @@ import { useQuery } from '@tanstack/react-query'
 import { Refrigerator, Wallet, Sprout } from 'lucide-react'
 import { fridgeService } from '@/services/fridge'
 import type { FridgeItem, PlanTemplate, Recipe } from '@/types'
+import { unitLabel } from '@/lib/units'
 
 interface PlanSidePanelProps {
   plan: PlanTemplate
@@ -152,7 +153,7 @@ function FridgeList({ items, emptyText }: { items: FridgeItem[]; emptyText: stri
         >
           <span className="flex-1 text-xs text-[#1A1A1A] truncate">{item.ingredientName}</span>
           <span className="text-[11px] text-[#6b7280] tabular-nums shrink-0">
-            {item.amount.toLocaleString()} {item.unit.toLowerCase()}
+            {item.amount.toLocaleString()} {unitLabel(item.unit)}
           </span>
         </li>
       ))}

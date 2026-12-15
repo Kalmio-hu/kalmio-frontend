@@ -45,6 +45,8 @@ import type {
   RecipeFamily,
   IngredientSubstitution,
 } from '@/types'
+import { unitLabel } from '@/lib/units'
+import { getIngredientName, uiLocale } from '@/lib/i18nIngredient'
 
 /** Meal-type filter chip order — matches the wizard's MEAL_TYPES constant. */
 const RECIPE_MEAL_TYPES: MealType[] = [
@@ -1253,7 +1255,7 @@ function RecipeDetailDialog({
                     <li key={ing.id} className="text-sm">
                       <div className="flex items-center justify-between">
                         <span className="text-[#1A1A1A]">{ingredientMap.get(ing.ingredientId) ?? ing.ingredientId}</span>
-                        <span className="text-gray-500 tabular-nums">{ing.amount} {ing.unit}</span>
+                        <span className="text-gray-500 tabular-nums">{ing.amount} {unitLabel(ing.unit)}</span>
                       </div>
                       {sub && (
                         <p className="text-[11px] text-[#4F7942]">
@@ -1791,7 +1793,7 @@ export function RecipeFormDialog({
                     />
                     <Controller name={`ingredients.${idx}.unit`} control={control} render={({ field: f }) => (
                       <Select {...f} className="w-20 h-8 text-sm">
-                        {UNITS.map(u => <option key={u} value={u}>{u}</option>)}
+                        {UNITS.map(u => <option key={u} value={u}>{unitLabel(u)}</option>)}
                       </Select>
                     )} />
                     <button type="button" onClick={() => remove(idx)} className="text-gray-400 hover:text-red-500 transition-colors" aria-label={t('recipes.removeIngredient')}>
@@ -1885,7 +1887,7 @@ export function RecipeFormDialog({
           onOpenChange={setIngSearchOpen}
           excludeIds={ingredientIds}
           onSelect={ing => {
-            append({ ingredientId: ing.id, ingredientName: ing.name, amount: 100, unit: 'G' })
+            append({ ingredientId: ing.id, ingredientName: getIngredientName(ing, uiLocale()), amount: 100, unit: 'G' })
           }}
         />
       </DialogContent>

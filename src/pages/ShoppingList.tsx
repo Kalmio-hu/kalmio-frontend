@@ -32,6 +32,8 @@ import { useSyncInvalidation } from '@/hooks/useSyncInvalidation'
 import { formatCurrency } from '@/lib/utils'
 import { capture } from '@/lib/analytics'
 import type { CartLineItemResponse, Ingredient, RetailHandoffResponse, RetailProvider, ShoppingCartResponse, ShoppingCategory } from '@/types'
+import { unitLabel } from '@/lib/units'
+import { getIngredientName, uiLocale } from '@/lib/i18nIngredient'
 
 const CART_QUERY_KEY = ['shopping-cart', 'current'] as const
 
@@ -43,7 +45,7 @@ const DEFAULT_ORDER: ShoppingCategory[] = [
 function fmtAmount(amount: number | null, unit: string | null): string {
   if (amount == null) return ''
   const n = Number.isInteger(amount) ? amount.toString() : amount.toFixed(1).replace(/\.0$/, '')
-  return unit ? `${n} ${unit.toLowerCase() === 'piece' ? 'db' : unit.toLowerCase()}` : n
+  return unit ? `${n} ${unitLabel(unit)}` : n
 }
 
 function isCovered(item: CartLineItemResponse): boolean {
@@ -291,7 +293,7 @@ function AddItemForm({ cartId, onDone }: { cartId: string; onDone: () => void })
       <IngredientSearchDialog
         open={searchOpen}
         onOpenChange={setSearchOpen}
-        onSelect={ing => { setIngredient(ing); setName(ing.name); setSearchOpen(false) }}
+        onSelect={ing => { setIngredient(ing); setName(getIngredientName(ing, uiLocale())); setSearchOpen(false) }}
       />
     </form>
   )

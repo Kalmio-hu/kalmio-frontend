@@ -21,6 +21,8 @@ import { toast } from '@/components/ui/toast'
 import { useSyncInvalidation } from '@/hooks/useSyncInvalidation'
 import { todayIsoLocal, addDaysIsoLocal } from '@/lib/utils'
 import type { FridgeItem, Ingredient, IngredientCategory, Unit } from '@/types'
+import { unitLabel } from '@/lib/units'
+import { getIngredientName, uiLocale } from '@/lib/i18nIngredient'
 
 const CATEGORY_COLOR: Record<IngredientCategory, 'green' | 'orange' | 'gray' | 'black'> = {
   PROTEIN: 'orange', CARB: 'black', FAT: 'gray', VEGGIE: 'green', SPICE: 'gray',
@@ -352,7 +354,7 @@ export function Fridge() {
                 <Badge variant={CATEGORY_COLOR[selectedIngredient.category] ?? 'gray'}>
                   {t(`ingredientCategory.${selectedIngredient.category}`, selectedIngredient.category)}
                 </Badge>
-                <span className="font-semibold">{selectedIngredient.name}</span>
+                <span className="font-semibold">{getIngredientName(selectedIngredient, uiLocale())}</span>
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
@@ -374,7 +376,7 @@ export function Fridge() {
                     onChange={e => setUnit(e.target.value as Unit)}
                   >
                     {UNITS.map(u => (
-                      <option key={u} value={u}>{u}</option>
+                      <option key={u} value={u}>{unitLabel(u)}</option>
                     ))}
                   </select>
                 </div>
@@ -537,7 +539,7 @@ function FridgeGroup({
               </div>
               <div className="flex items-center gap-3 shrink-0 ml-2">
                 <span className="text-sm font-semibold text-[#4F7942]">
-                  {Number(item.amount).toFixed(item.unit === 'PIECE' ? 0 : 1)} {item.unit}
+                  {Number(item.amount).toFixed(item.unit === 'PIECE' ? 0 : 1)} {unitLabel(item.unit)}
                 </span>
                 <button
                   onClick={() => onDelete(item.id)}

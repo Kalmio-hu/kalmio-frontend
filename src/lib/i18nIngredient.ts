@@ -11,9 +11,15 @@
  * it.
  */
 
+import i18n from '../i18n'
 import type { Ingredient, IngredientTranslations } from '@/types'
 
 export type SupportedLocale = 'hu' | 'en'
+
+/** The UI language as a supported content locale (anything but Hungarian reads English). */
+export function uiLocale(): SupportedLocale {
+  return i18n.language?.startsWith('hu') ? 'hu' : 'en'
+}
 
 /**
  * Returns the localised ingredient name. Falls back:
@@ -68,4 +74,22 @@ export function getIngredientSearchHaystack(
   if (t?.en?.name) parts.push(t.en.name)
   if (t?.en?.aliases) parts.push(...t.en.aliases)
   return parts.join(' ').toLowerCase()
+}
+
+type PickerIngredient = Pick<Ingredient, 'id' | 'name' | 'aliases' | 'translations'>
+
+/**
+ * The rows of an ingredient picker: everything not excluded that matches the
+ * query in either language, ordered by the name the reader sees.
+ */
+export function pickerIngredients<T extends PickerIngredient>(
+  ingredients: T[],
+  query: string,
+  lang: SupportedLocale,
+  excludeIds: string[] = [],
+): T[] {
+  const q = query.trim().toLowerCase()
+  return ingredients
+    .filter(ing => !excludeIds.includes(ing.id) && (!q || getIngredientSearchHaystack(ing).includes(q)))
+    .sort((a, b) => getIngredientName(a, lang).localeCompare(getIngredientName(b, lang), lang))
 }

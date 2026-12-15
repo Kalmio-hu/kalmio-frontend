@@ -14,6 +14,7 @@ import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
 import { Spinner } from '@/components/ui/spinner'
 import type { ReceiptMatchLine, ReceiptScanResponse } from '@/types'
+import { unitLabel } from '@/lib/units'
 
 interface ReceiptMatchConfirmProps {
   /** Scan response from POST /receipt/scan */
@@ -115,7 +116,7 @@ export function ReceiptMatchConfirm({
                   {line.ingredientName || line.rawText}
                 </p>
                 <p className="text-xs text-[#6b7280]">
-                  {line.quantity} {line.unit.toLowerCase()}
+                  {line.quantity} {unitLabel(line.unit)}
                   {isUnmatched && (
                     <span className="ml-2 text-[#9ca3af]">
                       — {t('shopping.receipt.unmatched')}

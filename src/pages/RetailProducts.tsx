@@ -19,6 +19,8 @@ import { retailService } from '@/services/retail'
 import { ingredientsService } from '@/services/ingredients'
 import { useAuthStore } from '@/store/auth'
 import type { RetailProduct, RetailProvider, Ingredient } from '@/types'
+import { unitLabel } from '@/lib/units'
+import { getIngredientName, uiLocale } from '@/lib/i18nIngredient'
 
 const UNITS = ['G', 'ML', 'PIECE'] as const
 
@@ -167,7 +169,7 @@ export function RetailProducts() {
                 <div className="grid grid-cols-3 gap-1 text-center mb-3">
                   {[
                     { label: t('retail.price'), value: `${Number(product.price).toLocaleString()} Ft`, color: '#F28C28' },
-                    { label: t('retail.packageSize'), value: `${product.packageSize} ${product.unit}`, color: '#1A1A1A' },
+                    { label: t('retail.packageSize'), value: `${product.packageSize} ${unitLabel(product.unit)}`, color: '#1A1A1A' },
                     { label: t('retail.mappings'), value: String(product.ingredientMappings?.length ?? 0), color: '#4F7942' },
                   ].map(({ label, value, color }) => (
                     <div key={label} className="bg-[#F9F7F2] rounded-[8px] p-1.5">
@@ -302,7 +304,7 @@ function RetailProductFormDialog({
               <Label>{t('retail.form.unit')}</Label>
               <Controller name="unit" control={control} render={({ field }) => (
                 <Select {...field}>
-                  {UNITS.map(u => <option key={u} value={u}>{u}</option>)}
+                  {UNITS.map(u => <option key={u} value={u}>{unitLabel(u)}</option>)}
                 </Select>
               )} />
             </div>
@@ -339,7 +341,7 @@ function RetailProductFormDialog({
                         render={({ field: f }) => (
                           <Select {...f}>
                             {ingredients.map(i => (
-                              <option key={i.id} value={i.id}>{i.name}</option>
+                              <option key={i.id} value={i.id}>{getIngredientName(i, uiLocale())}</option>
                             ))}
                           </Select>
                         )}

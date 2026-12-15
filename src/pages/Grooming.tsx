@@ -11,6 +11,7 @@ import { Badge } from '@/components/ui/badge'
 import { Spinner } from '@/components/ui/spinner'
 import { groomingService } from '@/services/grooming'
 import type { FridgeItem, GroomingAction, GroomingDecision } from '@/types'
+import { unitLabel } from '@/lib/units'
 
 // ── Expiry helpers (mirrored from Fridge.tsx) ─────────────────────────────
 
@@ -115,7 +116,7 @@ function ItemRow({ item, today, decision, onChange }: ItemRowProps) {
           <span className="font-medium text-sm text-[#1A1A1A]">{item.ingredientName}</span>
           <ExpiryBadge expiryDate={item.expiryDate} today={today} />
           <span className="text-xs text-gray-400">
-            {Number(item.amount).toFixed(item.unit === 'PIECE' ? 0 : 1)} {item.unit}
+            {Number(item.amount).toFixed(item.unit === 'PIECE' ? 0 : 1)} {unitLabel(item.unit)}
           </span>
         </div>
         <div className="flex items-center gap-1 shrink-0">
@@ -145,7 +146,7 @@ function ItemRow({ item, today, decision, onChange }: ItemRowProps) {
             value={decision.newAmount ?? item.amount}
             onChange={e => setAmount(e.target.value)}
           />
-          <span className="text-xs text-gray-400">{item.unit}</span>
+          <span className="text-xs text-gray-400">{unitLabel(item.unit)}</span>
         </div>
       )}
     </div>

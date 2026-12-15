@@ -586,7 +586,7 @@ export function IngredientFormDialog({
               <Label>{t('ingredients.form.category')}</Label>
               <Controller name="category" control={control} render={({ field }) => (
                 <Select {...field}>
-                  {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
+                  {CATEGORIES.map(c => <option key={c} value={c}>{t(`ingredientCategory.${c}`, { defaultValue: c })}</option>)}
                 </Select>
               )} />
             </div>

@@ -98,7 +98,7 @@ export function ReplanDiffCard({ planId, onAccept, onDecline }: Props) {
                       && oldRecipe.familyId === newRecipe.familyId
                   return (
                     <li key={change.mealId} className="text-xs text-gray-600">
-                      <div>{change.date} {change.mealType}:</div>
+                      <div>{change.date} · {t(`plan.mealTypes.${change.mealType}`, { defaultValue: change.mealType })}:</div>
                       <div className="flex items-center gap-1.5 flex-wrap mt-0.5">
                         <span>{change.oldRecipeName}</span>
                         {oldRecipe?.familyId && (
