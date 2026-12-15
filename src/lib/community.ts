@@ -3,7 +3,7 @@
  * (VITE_FACEBOOK_GROUP_URL, see .env.production); while it is unset nothing links to the group.
  */
 
-export const FACEBOOK_GROUP_NAME = 'Kalmio életmódváltók csoportja'
+export const FACEBOOK_GROUP_NAME = 'Kalmio - Életmódváltók csoportja'
 
 export const FACEBOOK_GROUP_URL: string = (import.meta.env.VITE_FACEBOOK_GROUP_URL as string | undefined)?.trim() ?? ''
 
