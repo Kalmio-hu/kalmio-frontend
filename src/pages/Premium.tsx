@@ -228,6 +228,13 @@ function PremiumInner() {
               )}
             </div>
 
+            <p className="text-center text-sm text-white/60 mb-12 -mt-6">
+              {t('premiumPage.promotions.lead')}{' '}
+              <Link to="/app/settings#promotions" className="text-[#F28C28] underline underline-offset-4 hover:text-[#f5a04d]">
+                {t('premiumPage.promotions.link')}
+              </Link>
+            </p>
+
             <div className="max-w-md mx-auto">
               <PremiumFeatureList />
             </div>

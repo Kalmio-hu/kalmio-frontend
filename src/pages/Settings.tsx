@@ -39,6 +39,7 @@ import { notificationService, NOTIFICATION_PREFS_QUERY_KEY } from '@/services/no
 import { DiofaNameField } from '@/components/settings/DiofaNameField'
 import { RetailProvidersSection } from '@/components/settings/RetailProvidersSection'
 import { SubscriptionSection } from '@/components/settings/SubscriptionSection'
+import { PromotionsSection } from '@/components/settings/PromotionsSection'
 import { PasswordSection } from '@/components/settings/PasswordSection'
 import { listPasskeys, registerPasskey, deletePasskey, type PasskeyInfo } from '@/services/passkey'
 import { apiKeysService, type ApiKey, type ApiKeyCreated } from '@/services/apiKeys'
@@ -869,6 +870,9 @@ export function Settings() {
 
       {/* Card 4b — Kalmio Prémium subscription */}
       <SubscriptionSection isFoundingMember={!!settings?.foundingMember} />
+
+      {/* Card 4c — premium days without paying: coupon code and invitations */}
+      <PromotionsSection isFoundingMember={!!settings?.foundingMember} />
 
       {/* Card 5 — Notifications (KALMIO-316) */}
       <div className="space-y-4 max-w-lg mt-6">

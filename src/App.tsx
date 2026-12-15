@@ -36,11 +36,14 @@ import { supabase } from '@/lib/supabase'
 import { useAuthStore } from '@/store/auth'
 import { restorePasskeySession, clearPasskeyToken } from '@/lib/passkeySession'
 import { usersService } from '@/services/users'
-import { Toaster } from '@/components/ui/toast'
+import { Toaster, toast } from '@/components/ui/toast'
 import { OfflineBanner } from '@/components/OfflineBanner'
 import { CookieConsent } from '@/components/CookieConsent'
 import { BarionIdentity } from '@/components/BarionIdentity'
 import { initAnalytics, identify, resetIdentity, registerSuperProperties, pageView } from '@/lib/analytics'
+import { promotionsService } from '@/services/promotions'
+import { rememberReferralFromUrl, storedReferral, forgetReferral } from '@/lib/referral'
+import i18n from '@/i18n'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { Grove } from '@/pages/Grove'
 import { FoundingMember } from '@/pages/FoundingMember'
@@ -89,6 +92,9 @@ if (_testSource) {
   registerSuperProperties({ test_source: _testSource })
 }
 
+// An invitation link (?ref=CODE) is remembered until the visitor has an account.
+rememberReferralFromUrl()
+
 function AuthProvider({ children }: { children: React.ReactNode }) {
   const setSession = useAuthStore((s) => s.setSession)
   const setAppRole = useAuthStore((s) => s.setAppRole)
@@ -126,6 +132,25 @@ function AuthProvider({ children }: { children: React.ReactNode }) {
           setAppRole(user.role)
           registerSuperProperties({ isAdmin: user.role === 'ADMIN' })
           if (session) posthog.setPersonProperties({ isAdmin: user.role === 'ADMIN' })
+          // The account row exists now: hand over the invitation the visitor arrived with, once.
+          // Never under impersonation: read the store now, the effect's closure may predate it.
+          const invitation = useAuthStore.getState().impersonationToken ? null : storedReferral()
+          if (invitation) {
+            promotionsService.acceptReferral(invitation)
+              .then((outcome) => {
+                forgetReferral()
+                if (outcome === 'ACCEPTED') {
+                  toast({
+                    title: i18n.t('promotions.referral.acceptedTitle'),
+                    description: i18n.t('promotions.referral.acceptedBody'),
+                    duration: 10_000,
+                  })
+                }
+              })
+              .catch(() => {
+                // kept for the next visit
+              })
+          }
         })
         .catch(() => setAppRole('USER'))
     } else {

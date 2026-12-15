@@ -38,6 +38,7 @@ import { PermissionPromptDialog } from '@/components/notification/PermissionProm
 import { notificationService } from '@/services/notificationService'
 // Kalmio Move: the one movement card on the shared "Ma" screen (movement-prd.md §10)
 import { MoveTodayBlock, useMoveStatus } from '@/features/move'
+import { FacebookGroupOfferCard } from '@/components/promotions/FacebookGroupOfferCard'
 
 // ── View preference persistence ─────────────────────────────────────────────
 
@@ -318,6 +319,9 @@ export function Dashboard() {
               <MoveTodayBlock movement={dashboardData.movement} />
             </div>
           )}
+
+          {/* A week of Prémium for joining the Facebook group — until redeemed or declined */}
+          <FacebookGroupOfferCard />
 
           {/* Body data hint — collapsible, shown when body data is entirely missing */}
           {bodyDataIncomplete && <BodyDataHintCard userId={userId} />}

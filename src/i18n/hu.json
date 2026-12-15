@@ -3794,6 +3794,10 @@
         "pending": "A bankkártyás fizetés még jóváhagyás alatt áll, ezért most nem indult el. Terhelés nem történt; hamarosan működni fog.",
         "generic": "Nem sikerült elindítani a fizetést. Próbáld újra pár másodperc múlva."
       }
+    },
+    "promotions": {
+      "lead": "Van kódod, vagy meghívnál valakit?",
+      "link": "Kupon és meghívó"
     }
   },
   "premiumSuccess": {
@@ -3931,6 +3935,48 @@
       "note": "© 2026 Kalmio · Jó étvágyat és békés ünnepeket.",
       "privacy": "Adatkezelés",
       "terms": "ÁSZF"
+    }
+  },
+  "promotions": {
+    "facebookGroup": {
+      "title": "Egy hét Prémium a csoport tagjainak",
+      "body": "Csatlakozz hozzánk a Facebookon: „{{group}}”. A kitűzött bejegyzésben találod a kódot, beváltva egy hét Prémiumot kapsz.",
+      "openGroup": "Megnyitom a csoportot",
+      "haveCode": "Megvan a kód",
+      "dismiss": "Nem érdekel"
+    },
+    "coupon": {
+      "label": "Kuponkód",
+      "placeholder": "Írd be a kódot",
+      "submit": "Beváltom",
+      "success_one": "{{count}} nap Prémium a tiéd. Eddig érvényes: {{date}}.",
+      "success_other": "{{count}} nap Prémium a tiéd. Eddig érvényes: {{date}}.",
+      "invalid": "Ez a kód nem érvényes. Ellenőrizd, jól írtad-e be.",
+      "alreadyUsed": "Ezt a kódot már beváltottad.",
+      "alreadyPremium": "Aktív Prémiumod van, ezért a kód most nem váltható be.",
+      "error": "A beváltás nem sikerült. Próbáld újra."
+    },
+    "section": {
+      "title": "Ingyenes Prémium",
+      "grantUntil": "Az ajándékba kapott Prémiumod eddig érvényes: {{date}}.",
+      "couponBody": "A Facebookon a „{{group}}” kitűzött bejegyzésében találsz egy kódot. Egy hét Prémiumot ad."
+    },
+    "referral": {
+      "title": "Hívd meg az ismerőseidet",
+      "body_one": "Aki a linkeddel regisztrál, az első étrendje elkészítése után egy hét Prémiumot kap. Te minden {{count}}. ilyen ismerősöd után kapsz egy hetet.",
+      "body_other": "Aki a linkeddel regisztrál, az első étrendje elkészítése után egy hét Prémiumot kap. Te minden {{count}}. ilyen ismerősöd után kapsz egy hetet.",
+      "linkLabel": "A meghívólinked",
+      "copy": "Másolás",
+      "copied": "Kimásolva",
+      "share": "Megosztás",
+      "shareText": "Próbáld ki a Kalmiót: megtervezi a heti étrendedet és a bevásárlást. Ha ezen a linken regisztrálsz, az első étrended elkészítése után egy hét Prémiumot kapsz.",
+      "progress": "A következő Prémium hétig: {{done}} / {{needed}} ismerős",
+      "joined_one": "{{count}} ismerősöd regisztrált a linkeddel.",
+      "joined_other": "{{count}} ismerősöd regisztrált a linkeddel.",
+      "rewards_one": "Így eddig {{count}} hét Prémiumot kaptál.",
+      "rewards_other": "Így eddig {{count}} hét Prémiumot kaptál.",
+      "acceptedTitle": "Meghívóval érkeztél",
+      "acceptedBody": "Az első étrended elkészítése után egy hét Prémium jár."
     }
   }
 }

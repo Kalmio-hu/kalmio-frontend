@@ -3794,6 +3794,10 @@
         "pending": "Card payment is still awaiting approval, so it did not start. Nothing was charged; it will work soon.",
         "generic": "We couldn’t start the payment. Please try again in a few seconds."
       }
+    },
+    "promotions": {
+      "lead": "Have a code, or want to invite someone?",
+      "link": "Coupon and invitation"
     }
   },
   "premiumSuccess": {
@@ -3931,6 +3935,48 @@
       "note": "© 2026 Kalmio · Enjoy your meal and happy holidays.",
       "privacy": "Privacy",
       "terms": "Terms"
+    }
+  },
+  "promotions": {
+    "facebookGroup": {
+      "title": "A week of Premium for group members",
+      "body": "Join the “{{group}}” community on Facebook. The pinned post has a code: redeem it and the full Premium is yours for a week.",
+      "openGroup": "Open the group",
+      "haveCode": "I have the code",
+      "dismiss": "Not interested"
+    },
+    "coupon": {
+      "label": "Coupon code",
+      "placeholder": "Enter the code",
+      "submit": "Redeem",
+      "success_one": "{{count}} day of Premium is yours. Valid until {{date}}.",
+      "success_other": "{{count}} days of Premium are yours. Valid until {{date}}.",
+      "invalid": "This code is not valid. Check that you typed it correctly.",
+      "alreadyUsed": "You have already redeemed this code.",
+      "alreadyPremium": "You have an active Premium, so the code cannot be redeemed now.",
+      "error": "The code could not be redeemed just now. Please try again."
+    },
+    "section": {
+      "title": "Free Premium",
+      "grantUntil": "Your gifted Premium is valid until {{date}}.",
+      "couponBody": "The pinned post of the “{{group}}” Facebook group has a code that gives a week of Premium."
+    },
+    "referral": {
+      "title": "Invite people you know",
+      "body_one": "Whoever registers with your link gets a week of Premium after creating their first meal plan. You get a week for every {{count}} such invitees.",
+      "body_other": "Whoever registers with your link gets a week of Premium after creating their first meal plan. You get a week for every {{count}} such invitees.",
+      "linkLabel": "Your invitation link",
+      "copy": "Copy",
+      "copied": "Copied",
+      "share": "Share",
+      "shareText": "Try Kalmio: it plans your week of meals and the shopping. Register through this link and you get a week of Premium after creating your first meal plan.",
+      "progress": "Toward your next Premium week: {{done}} / {{needed}} invitees",
+      "joined_one": "{{count}} person registered with your link.",
+      "joined_other": "{{count}} people registered with your link.",
+      "rewards_one": "You have earned {{count}} week of Premium this way.",
+      "rewards_other": "You have earned {{count}} weeks of Premium this way.",
+      "acceptedTitle": "You arrived with an invitation",
+      "acceptedBody": "A week of Premium is yours after you create your first meal plan."
     }
   }
 }
